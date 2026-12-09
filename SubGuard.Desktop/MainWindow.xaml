@@ -71,9 +71,19 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Column="0" Grid.RowSpan="3" Margin="0,0,20,0" Padding="8" Background="White"
-                BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6">
-            <ListBox x:Name="NavigationList"
+        <DockPanel Grid.Column="0" Grid.RowSpan="3" Margin="0,0,20,0">
+            <Border DockPanel.Dock="Top" Background="#172B4D" CornerRadius="6,6,0,0" Padding="14,12">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="26" Height="26" Background="#2563EB" CornerRadius="6" Margin="0,0,9,0">
+                        <TextBlock Text="S" Foreground="White" FontWeight="Bold" FontSize="14"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="NAVIGATION" Foreground="White" FontSize="11" FontWeight="Bold"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+            <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1,0,1,1" CornerRadius="0,0,6,6" Padding="8">
+                <ListBox x:Name="NavigationList"
                      AutomationProperties.Name="Main navigation"
                      BorderThickness="0"
                      Background="Transparent"
@@ -116,8 +126,9 @@
                 <ListBoxItem Content="Pay applications" />
                 <ListBoxItem Content="Approval workspace" />
                 <ListBoxItem Content="Audit history" />
-            </ListBox>
-        </Border>
+                </ListBox>
+            </Border>
+        </DockPanel>
 
         <Grid Grid.Column="1" Grid.Row="0" Margin="0,0,0,20">
             <StackPanel>
